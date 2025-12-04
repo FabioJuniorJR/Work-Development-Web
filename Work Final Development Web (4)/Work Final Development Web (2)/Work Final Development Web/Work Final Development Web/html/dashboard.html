@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Planejador de Viagens</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+
+            <div class="logo-area">
+                <div class="logo">
+                    <img src="../svg/Logo RotaFácil.png" alt="Logo RotaFácil">
+                </div>
+                <h1 class="header-title">Planejador de Viagens</h1>
+            </div>
+
+            <div class="top-icons">
+                <a href="../html/login.html" title="Perfil" class="icon-link">
+                    <span class="icon">👤</span>
+                </a>
+                <a href="../html/configuracao.html" title="Configurações" class="icon-link">
+                    <span class="icon">⚙️</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="../html/dashboard.html" class="nav-button">Viagens Realizadas</a>
+                <a href="../html/organizarViagem.html" class="nav-button">Organizar Viagem</a>
+                <a href="../html/proximasViagens.html" class="nav-button">Próximas Viagens</a>
+                <a href="../html/anotacoes.html" class="nav-button">Anotações</a>
+                <a href="../html/checklist.html" class="nav-button">Checklist</a>
+                <a href="../html/pesquisarDestino.html" class="nav-button active">Pesquisar Destino</a>
+                <a href="../html/ClimasAlertas.html" class="nav-button">Clima e Alertas</a>
+                <a href="../html/configuracao.html" class="nav-button">Configurações</a>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Viagens Realizadas Section -->
+            <section id="viagens-realizadas" class="content-section active">
+                <h2 class="section-title">Viagens Realizadas</h2>
+                <div class="section-content">
+                    <table class="data-table">
+                        <tbody>
+                            <tr onclick="toggleDetails(1)" class="main-row">
+                                <td>Paris</td>
+                                <td>10/05/2024</td>
+                                <td>18/05/2024</td>
+                                <td>França</td>
+                            </tr>
+                            <tr id="details-1" class="details-row">
+                                <td colspan="4">
+                                    <div class="details-grid-3-col">
+
+                                        <div class="item-column">
+                                            <h4>Itens Essenciais</h4>
+                                            <ul>
+                                                <li>Escova de dentes</li>
+                                                <li>Travesseiro de pescoço</li>
+                                                <li>Passaporte</li>
+                                                <li>Carregador de celular</li>
+                                                <li>Adaptador de tomada europeu</li>
+                                                <li>Dinheiro físico (Euro)</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="notes-column">
+                                            <h4>Notas da Viagem</h4>
+                                            <p>Ótima viagem! O Louvre estava lotado na terça. Usar o metrô foi muito
+                                                fácil, mas valide o ticket na saída.</p>
+                                        </div>
+
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr onclick="toggleDetails(2)" class="main-row">
+                                <td>Nova York</td>
+                                <td>01/02/2024</td>
+                                <td>07/02/2024</td>
+                                <td>Estados Unidos</td>
+                            </tr>
+                            <tr id="details-2" class="details-row">
+                                <td colspan="4">
+                                    <div class="details-grid-3-col">
+
+                                        <div class="item-column">
+                                            <h4>Itens Essenciais</h4>
+                                            <ul>
+                                                <li>Passaporte</li>
+                                                <li>Câmera fotográfica</li>
+                                                <li>Tênis confortáveis</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="item-column">
+                                            <h4>Itens Técnicos/Financeiros</h4>
+                                            <ul>
+                                                <li>Dinheiro físico (dólar)</li>
+                                                <li>Carregador USB</li>
+                                                <li>Guia de Metrô</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="notes-column">
+                                            <h4>Notas da Viagem</h4>
+                                            <p>O inverno foi rigoroso, o casaco térmico foi essencial. A vista da
+                                                Estátua da Liberdade foi o ponto alto. O Museu de História Natural
+                                                requer reserva antecipada.</p>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Organizar Viagem Section -->
+            <section id="organizar-viagem" class="content-section">
+                <h2 class="section-title">Organizar Viagem</h2>
+                <div class="section-content">
+                    <p class="placeholder-text">Formulário para organizar uma nova viagem será exibido aqui.</p>
+                    <a href="organizarViagem.html"></a>
+                </div>
+            </section>
+
+            <!-- Próximas Viagens Section -->
+            <section id="proximas-viagens" class="content-section">
+                <h2 class="section-title">Próximas Viagens</h2>
+                <div class="section-content">
+                    <p class="placeholder-text">Lista de próximas viagens será exibida aqui.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Footer sem informações por enquanto -->
+    </footer>
+
+    <script src="../js/login.js"></script>
+    <script src="../js/theme.js"></script>
+</body>
+
+</html>

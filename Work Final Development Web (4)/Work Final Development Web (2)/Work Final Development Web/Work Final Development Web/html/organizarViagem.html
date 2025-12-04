@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizar Viagem - Planejador de Viagens</title>
+    <!-- Inclui o CSS principal do dashboard e do tema escuro -->
+    <link rel="stylesheet" href="../styles/organizarViagem.css">
+    <!-- CSS da biblioteca de calendário (Flatpickr) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <!-- Header (Estrutura do dashboard com ícones) -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo">
+                    <!-- Substitua pelo seu caminho real da logo -->
+                    <img src="../svg/Logo RotaFácil.png" alt="Logo RotaFácil"> 
+                </div>
+                <h1 class="header-title">Planejador de Viagens</h1>
+            </div>
+            <div class="top-icons">
+                <a href="../html/login.html" title="Perfil" class="icon-link">
+                    <span class="icon">👤</span>
+                </a>
+                <a href="../html/configuracao.html" title="Configurações" class="icon-link">
+                    <span class="icon">⚙️</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="../html/dashboard.html" class="nav-button">Viagens Realizadas</a>
+                <a href="../html/organizarViagem.html" class="nav-button">Organizar Viagem</a>
+                <a href="../html/proximasViagens.html" class="nav-button">Próximas Viagens</a>
+                <a href="../html/anotacoes.html" class="nav-button">Anotações</a>
+                <a href="../html/checklist.html" class="nav-button">Checklist</a>
+                <a href="../html/pesquisarDestino.html" class="nav-button active">Pesquisar Destino</a>
+                <a href="../html/ClimasAlertas.html" class="nav-button">Clima e Alertas</a>
+                <a href="../html/configuracao.html" class="nav-button">Configurações</a>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <section id="organizar-viagem-content" class="content-section active">
+                <h2 class="section-title">Organizar Nova Viagem</h2>
+                <div class="section-content">
+                    
+                    <form id="travel-form" class="organizer-form">
+                        
+                        <!-- 1. DATAS DA VIAGEM (Flatpickr) -->
+                        <div class="form-group-dates">
+                            <div class="form-group">
+                                <label for="data-ida">Data de Ida:</label>
+                                <!-- Classe js-calendar para inicialização do Flatpickr -->
+                                <input type="date" id="data-ida" class="js-calendar" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="data-volta">Data de Volta:</label>
+                                <input type="date" id="data-volta" class="js-calendar" required>
+                            </div>
+                        </div>
+
+                        <!-- 2. SELEÇÃO DE PAÍS (API-Ninjas Busca e Confirmação) -->
+                        <div class="form-group">
+                            <label for="country-name">País de Destino (Digite o Nome):</label>
+                            <input type="text" id="country-name" placeholder="Ex: Brasil, França" required>
+                            
+                            <!-- Botão de busca -->
+                            <button type="button" id="searchCountryButton" class="btn-add-item" style="margin-top: 10px;">Buscar Detalhes</button>
+                            
+                            <!-- Contêiner para o botão de confirmação e detalhes -->
+                            <div id="api-results-area" style="margin-top: 15px;">
+                                <div id="country-details" class="country-details">
+                                    Digite o nome de um país e clique em 'Buscar Detalhes'.
+                                </div>
+                                
+                                <!-- Botão de CONFIRMAÇÃO (Inicialmente escondido) -->
+                                <button type="button" id="confirmCountryButton" class="btn-submit" style="display: none; margin-top: 10px;">
+                                    ✅ Confirmar este País
+                                </button>
+                            </div>
+
+                            <!-- Dentro do <form id="travel-form">... -->
+
+<!-- NOVO: Campo Cidade -->
+<div class="form-group">
+    <label for="cidade-destino">Cidade de Destino:</label>
+    <input type="text" id="cidade-destino" placeholder="Ex: Paris, Nova York, Tóquio" required>
+</div>
+
+
+<!-- Seu campo Itens da Bagagem (já deve estar aqui) -->
+<!-- ... -->
+
+<!-- NOVO: Campo Notas da Viagem (Textarea) -->
+<div class="form-group">
+    <label for="notas-viagem">Notas da Viagem / Roteiro Básico:</label>
+    <textarea id="notas-viagem" placeholder="Adicione informações importantes sobre a viagem ou um resumo do roteiro..."></textarea>
+</div>
+                            
+                            <!-- Onde o BADGE de confirmação final será exibido -->
+                            <div id="country-confirmation" class="bagagem-list" style="min-height: 20px; border: none; padding: 0;">
+                                <!-- Badge de país confirmado será injetado aqui -->
+                            </div>
+                        </div>
+
+                        <!-- 3. ITENS DA VIAGEM (Bagagem) -->
+                        <div class="form-group-baggage">
+                            <label for="item-input">Adicionar Itens à Bagagem:</label>
+                            <div class="item-input-group">
+                                <input type="text" id="item-input" placeholder="Ex: escova de dentes, carregador">
+                                <button type="button" id="addItemButton" class="btn-add-item">Adicionar</button>
+                            </div>
+                            <!-- Onde os chips de bagagem serão adicionados -->
+                            <div id="bagagem-list" class="bagagem-list">
+                                
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Salvar Viagem</button>
+
+                    </form>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer"></footer>
+
+    <!-- SCRIPTS DE LÓGICA -->
+    <!-- 1. Biblioteca Flatpickr (DEVE VIR PRIMEIRO) -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <!-- 2. Scripts do Projeto -->
+    <script src="../js/theme.js"></script>
+    <script src="../js/organizarViagem.js"></script>
+</body>
+</html>

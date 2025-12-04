@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Planejador de Viagens</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo">
+                    <img src="../svg/Logo RotaFácil.png" alt="Logo RotaFácil">
+                </div>
+                <h1 class="header-title">Planejador de Viagens</h1>
+            </div>
+            <div class="top-icons">
+                <a href="../html/login.html" title="Perfil" class="icon-link">
+                    <span class="icon">👤</span>
+                </a>
+                <a href="../html/configuracao.html" title="Configurações" class="icon-link">
+                    <span class="icon">⚙️</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="../html/dashboard.html" class="nav-button">Viagens Realizadas</a>
+                <a href="../html/organizarViagem.html" class="nav-button">Organizar Viagem</a>
+                <a href="../html/proximasViagens.html" class="nav-button">Próximas Viagens</a>
+                <a href="../html/anotacoes.html" class="nav-button">Anotações</a>
+                <a href="../html/checklist.html" class="nav-button">Checklist</a>
+                <a href="../html/pesquisarDestino.html" class="nav-button active">Pesquisar Destino</a>
+                <a href="../html/ClimasAlertas.html" class="nav-button">Clima e Alertas</a>
+                <a href="../html/configuracao.html" class="nav-button">Configurações</a>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <section id="configuracoes-gerais" class="content-section active">
+                <h2 class="section-title">Configurações</h2>
+                <div class="section-content">
+
+                    <h3>Tema</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0;">
+                        <p>Ativar Modo Escuro</p>
+                        <button id="darkModeToggle" class="btn-primary" style="margin-top:0;">
+                            Ativar / Desativar
+                        </button>
+                    </div>
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer"></footer>
+
+    <script src="../js/theme.js"></script> 
+</body>
+
+</html>

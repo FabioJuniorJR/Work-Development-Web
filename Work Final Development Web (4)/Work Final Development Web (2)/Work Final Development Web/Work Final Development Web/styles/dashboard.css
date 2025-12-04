@@ -1,0 +1,410 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e3f2fd 0%, #f1f8f4 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #81c4e8 0%, #7dd8c0 100%);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo img {
+  font-size: 2rem;
+  width: 80px;
+  height: 70px;
+  border-radius: 100%;
+}
+
+.header-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Main Container */
+.main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background-color: white;
+  padding: 2rem 1rem;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nav-button {
+  padding: 1rem 1.5rem;
+  background-color: #f5f5f5;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: #555;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.nav-button:hover {
+  background-color: #e3f2fd;
+  border-color: #81c4e8;
+  transform: translateX(5px);
+}
+
+.nav-button.active {
+  background: linear-gradient(135deg, #81c4e8 0%, #7dd8c0 100%);
+  color: white;
+  border-color: #81c4e8;
+}
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: #fafafa;
+}
+
+.content-section {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.content-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  color: #2c3e50;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #81c4e8;
+}
+
+.section-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  min-height: 400px;
+}
+
+.placeholder-text {
+  color: #999;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 3rem;
+}
+
+/* Footer */
+.footer {
+  background-color: white;
+  padding: 1.5rem;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  min-height: 60px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.5rem;
+  }
+
+  .nav-button {
+    white-space: nowrap;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .content-area {
+    padding: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Estilo básico do DATA TABLES */
+.data-table {
+  width: 100%;
+  /* Ocupa toda a largura do container */
+  border-collapse: collapse;
+  /* Remove o espaço entre as bordas das células */
+  font-family: Arial, sans-serif;
+}
+
+/* Estilo do cabeçalho (thead) */
+.data-table thead th {
+  background-color: #f0f0f0;
+  /* Fundo cinza claro */
+  color: #333;
+  font-weight: bold;
+  padding: 12px 15px;
+  /* Espaçamento interno */
+  text-align: left;
+  border-bottom: 2px solid #ccc;
+  /* Linha sutil de separação */
+}
+
+/* Estilo das células do corpo (tbody) */
+.data-table tbody td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+  /* Linha de grade fina */
+  color: #555;
+}
+
+/* Efeito de Linhas Zebradas (alternadas) para melhor leitura */
+.data-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+  /* Fundo levemente mais escuro para linhas pares */
+}
+
+/* Efeito ao passar o mouse (Hover) */
+.data-table tbody tr:hover {
+  background-color: #e0f7fa;
+  /* Cor de destaque ao passar o mouse */
+  cursor: pointer;
+}
+
+
+/* ... (Mantenha o CSS anterior da tabela e do details-row) ... */
+
+/* Container que irá segurar as duas listas (colunas) lado a lado */
+.item-list-container {
+  display: flex;
+  /* Habilita o Flexbox */
+  justify-content: flex-start;
+  /* Alinha o conteúdo à esquerda */
+  gap: 50px;
+  /* Espaço entre as duas colunas */
+  margin-top: 10px;
+}
+
+/* Estilo para as listas (colunas) */
+.item-list-container ul {
+  list-style-type: disc;
+  /* Garante que os pontos de lista apareçam */
+  padding-left: 20px;
+  /* Espaçamento para o ponto de lista */
+  margin: 0;
+}
+
+/* Estilo para os itens individuais da lista */
+.item-list-container li {
+  margin-bottom: 5px;
+}
+
+/* Estilo da Linha de Detalhes (Oculta por padrão) */
+.details-row {
+  /* ESTA É A LINHA CRUCIAL QUE DEVE ESTAR PRESENTE: */
+  display: none;
+
+  background-color: #f0f8ff;
+  /* Fundo azul claro para destaque */
+}
+
+.details-grid-3-col {
+  display: grid;
+  /* Define 3 colunas, cada uma ocupando 1 parte (1fr) do espaço disponível */
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  /* Espaço entre as colunas */
+  padding: 10px 0;
+  border-top: 1px solid #ddd;
+}
+
+/* Estilo para as colunas de itens */
+.item-column {
+  border-right: 1px solid #eee;
+  /* Linha de separação entre as colunas de itens e notas */
+  padding-right: 20px;
+}
+
+/* Estilos de títulos e listas dentro das colunas */
+.details-grid-3-col h4 {
+  color: #0056b3;
+  margin-top: 0;
+  border-bottom: 1px dashed #ccc;
+  padding-bottom: 5px;
+}
+
+.details-grid-3-col ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 5px 0 10px 0;
+}
+
+.details-grid-3-col p {
+  margin: 5px 0 0 0;
+  line-height: 1.4;
+  color: #555;
+}
+
+/*CSS para PERFIL e CONFIGURAÇÕES*/
+/* AJUSTE NO HEADER-CONTENT PARA DISTRIBUIÇÃO */
+.header-content {
+    display: flex;
+    /* Altera o alinhamento para empurrar o conteúdo para as extremidades */
+    justify-content: space-between; 
+    align-items: center;
+    /* Remove o 'gap' principal, pois o space-between fará a separação */
+    /* gap: 1rem; */
+}
+
+/* NOVO BLOCO: Para agrupar a logo e o título */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Define o espaço entre a logo e o título */
+}
+
+/* NOVO BLOCO: Ícones de Perfil e Configurações */
+.top-icons {
+    display: flex;
+    gap: 20px; /* Espaçamento entre os ícones */
+    align-items: center;
+}
+
+.icon-link {
+    color: white; /* Cor dos ícones */
+    text-decoration: none;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.icon-link:hover {
+    opacity: 1; 
+}
+
+.icon {
+    font-size: 26px; /* Tamanho dos ícones (emojis) */
+    line-height: 1;
+    display: block;
+}
+
+
+/*!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+/*THEMA ALTERAR*/
+/*!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+/* Cores do Modo Escuro */
+body.dark-mode {
+    --bg-main: #121212; /* Fundo principal escuro */
+    --bg-card: #1e1e1e; /* Fundo dos cards/seções */
+    --text-primary: #e0e0e0; /* Texto claro */
+    --text-secondary: #aaaaaa; /* Texto auxiliar */
+    --border-dark: #333333; /* Bordas e linhas de divisão */
+    --primary-color-dark: #4fa572; /* Cor de destaque (ajustada para o fundo escuro) */
+}
+/* Aplicação de Estilos do Modo Escuro */
+body.dark-mode {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+/* Header */
+body.dark-mode .header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* Gradiente mais escuro */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+/* Sidebar e Botões de Navegação */
+body.dark-mode .sidebar {
+    background-color: var(--bg-card);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+}
+body.dark-mode .nav-button {
+    background-color: #2c2c2c;
+    color: var(--text-secondary);
+}
+body.dark-mode .nav-button:hover {
+    background-color: #3a3a3a;
+    border-color: #5fa3c4;
+}
+body.dark-mode .nav-button.active {
+    background: linear-gradient(135deg, #4fa572 0%, #2e7d32 100%); /* Novo destaque verde escuro */
+    color: var(--bg-white);
+    border-color: #4fa572;
+}
+/* Área de Conteúdo */
+body.dark-mode .content-area {
+    background-color: #1e1e1e;
+}
+body.dark-mode .section-title {
+    color: var(--text-primary);
+    border-bottom: 3px solid #4fa572; /* Linha de destaque */
+}
+body.dark-mode .section-content {
+    background-color: var(--bg-card);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+/* Tabela (Data Table) */
+body.dark-mode .data-table thead th {
+    background-color: #2c2c2c;
+    color: var(--text-primary);
+    border-bottom: 2px solid #555;
+}
+body.dark-mode .data-table tbody td {
+    border-bottom: 1px solid #333;
+}
+body.dark-mode .data-table tbody tr:nth-child(even) {
+    background-color: #252525;
+}
+body.dark-mode .data-table tbody tr:hover {
+    background-color: #333333;
+}
+body.dark-mode .details-row {
+    background-color: #1a1a1a;
+}
+body.dark-mode .notes-column p {
+    color: var(--text-secondary);
+}

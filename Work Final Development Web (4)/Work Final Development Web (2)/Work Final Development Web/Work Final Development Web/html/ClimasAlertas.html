@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima e Alertas - Planejador de Viagens</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <style>
+        .weather-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: var(--bg-content);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .weather-icon {
+            font-size: 3rem;
+        }
+        .weather-info h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        .alert-box {
+            background-color: #ffe0b2; /* Laranja suave */
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #e65100;
+            margin-top: 20px;
+        }
+        body.dark-mode .weather-card {
+            background-color: #333;
+            border-color: #444;
+        }
+        body.dark-mode .alert-box {
+            background-color: #5d4037;
+            border-left-color: #ff9800;
+            color: #ff9800;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo"><img src="../svg/Logo RotaFácil.png" alt="Logo RotaFácil"></div>
+                <h1 class="header-title">Planejador de Viagens</h1>
+            </div>
+            <div class="top-icons">
+                <a href="../html/login.html" title="Perfil" class="icon-link"><span class="icon">👤</span></a>
+                <a href="../html/configuracao.html" title="Configurações" class="icon-link"><span class="icon">⚙️</span></a>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="../html/dashboard.html" class="nav-button">Viagens Realizadas</a>
+                <a href="../html/organizarViagem.html" class="nav-button">Organizar Viagem</a>
+                <a href="../html/proximasViagens.html" class="nav-button">Próximas Viagens</a>
+                <a href="../html/anotacoes.html" class="nav-button">Anotações</a>
+                <a href="../html/checklist.html" class="nav-button">Checklist</a>
+                <a href="../html/pesquisarDestino.html" class="nav-button active">Pesquisar Destino</a>
+                <a href="../html/ClimasAlertas.html" class="nav-button">Clima e Alertas</a>
+                <a href="../html/configuracao.html" class="nav-button">Configurações</a>
+            </nav>
+        </aside>
+        <main class="content-area">
+            <section id="clima-alertas" class="content-section active">
+                <h2 class="section-title">Clima e Alertas de Destino</h2>
+                <div class="section-content">
+                    
+                    <p style="margin-bottom: 20px;">Previsão do tempo e alertas para destinos de viagens agendadas ou realizadas.</p>
+
+                    <div class="weather-card">
+                        <span class="weather-icon">☀️</span>
+                        <div class="weather-info">
+                            <h3>Paris, França</h3>
+                            <p>Próxima semana: 15°C - 22°C. Céu limpo. Ideal para passeios.</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-card">
+                        <span class="weather-icon">🌧️</span>
+                        <div class="weather-info">
+                            <h3>Tóquio, Japão</h3>
+                            <p>Próxima semana: 18°C - 25°C. Chuvas leves esperadas na quarta-feira.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box">
+                        ⚠️ Alerta: Época de Monções no Sudeste Asiático.
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="footer"></footer>
+    <script src="../js/theme.js"></script>
+</body>
+</html>

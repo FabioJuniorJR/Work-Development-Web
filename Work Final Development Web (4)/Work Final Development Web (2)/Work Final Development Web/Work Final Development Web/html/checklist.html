@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist - Planejador de Viagens</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <style>
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .checklist-item input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.4);
+            cursor: pointer;
+        }
+        .item-label {
+            flex: 1;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        .completed .item-label {
+            text-decoration: line-through;
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+        .remove-task {
+            color: #e57373;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .add-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .add-input-group input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo"><img src="assets/logo-rotas-facil.png" alt="Logo RotaFácil"></div>
+                <h1 class="header-title">Planejador de Viagens</h1>
+            </div>
+            <div class="top-icons">
+                <a href="../html/login.html" title="Perfil" class="icon-link"><span class="icon">👤</span></a>
+                <a href="../html/configuracao.html" title="Configurações" class="icon-link"><span class="icon">⚙️</span></a>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="../html/dashboard.html" class="nav-button">Viagens Realizadas</a>
+                <a href="../html/organizarViagem.html" class="nav-button">Organizar Viagem</a>
+                <a href="../html/proximasViagens.html" class="nav-button">Próximas Viagens</a>
+                <a href="../html/anotacoes.html" class="nav-button">Anotações</a>
+                <a href="../html/checklist.html" class="nav-button">Checklist</a>
+                <a href="../html/pesquisarDestino.html" class="nav-button active">Pesquisar Destino</a>
+                <a href="../html/ClimasAlertas.html" class="nav-button">Clima e Alertas</a>
+                <a href="../html/configuracao.html" class="nav-button">Configurações</a>
+            </nav>
+        </aside>
+        <main class="content-area">
+            <section id="checklist-viagem" class="content-section active">
+                <h2 class="section-title">Checklist Rápido de Viagem</h2>
+                <div class="section-content">
+                    
+                    <div class="add-input-group">
+                        <input type="text" id="taskInput" placeholder="Adicionar novo item..." />
+                        <button id="addTaskButton" class="btn-add-item">Adicionar</button>
+                    </div>
+
+                    <div id="taskList">
+                        <!-- Itens do checklist serão injetados aqui -->
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="footer"></footer>
+    <script src="../js/theme.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const taskInput = document.getElementById('taskInput');
+            const addTaskButton = document.getElementById('addTaskButton');
+            const taskList = document.getElementById('taskList');
+
+            // Exemplo de tarefas iniciais
+            let tasks = [
+                { id: 1, text: 'Verificar validade do Passaporte', completed: false },
+                { id: 2, text: 'Comprar Seguro Viagem', completed: false },
+                { id: 3, text: 'Fazer câmbio da moeda local', completed: true },
+                { id: 4, text: 'Reservar transporte aeroporto-hotel', completed: false }
+            ];
+
+            function renderTasks() {
+                taskList.innerHTML = '';
+                tasks.forEach(task => {
+                    const item = document.createElement('div');
+                    item.className = 'checklist-item' + (task.completed ? ' completed' : '');
+                    item.innerHTML = `
+                        <input type="checkbox" id="task-${task.id}" ${task.completed ? 'checked' : ''}>
+                        <label for="task-${task.id}" class="item-label">${task.text}</label>
+                        <span class="remove-task" data-id="${task.id}">🗑️</span>
+                    `;
+
+                    // Evento de marcar/desmarcar
+                    item.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+                        task.completed = e.target.checked;
+                        renderTasks();
+                    });
+
+                    // Evento de remover
+                    item.querySelector('.remove-task').addEventListener('click', (e) => {
+                        const taskId = parseInt(e.target.getAttribute('data-id'));
+                        tasks = tasks.filter(t => t.id !== taskId);
+                        renderTasks();
+                    });
+
+                    taskList.appendChild(item);
+                });
+            }
+
+            addTaskButton.addEventListener('click', () => {
+                const text = taskInput.value.trim();
+                if (text) {
+                    const newId = tasks.length ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+                    tasks.push({ id: newId, text, completed: false });
+                    taskInput.value = '';
+                    renderTasks();
+                }
+            });
+
+            // Permite adicionar com Enter
+            taskInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addTaskButton.click();
+                }
+            });
+
+            renderTasks();
+        });
+    </script>
+</body>
+</html>

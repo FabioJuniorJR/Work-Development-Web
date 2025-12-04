@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Próximas Viagens - Planejador de Viagens</title>
+    <!-- Inclui o CSS principal do dashboard e do tema escuro -->
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <style>
+        /* Estilos específicos para a lista de países */
+        .country-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .country-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background-color: var(--bg-content); /* Usa cor do conteúdo para compatibilidade com modo escuro */
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        .country-item:hover {
+            transform: translateY(-1px);
+        }
+        .country-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        .country-remove {
+            color: #e57373;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .country-remove:hover {
+            opacity: 1;
+        }
+        /* Estilos do Modo Escuro para a lista */
+        body.dark-mode .country-item {
+            background-color: var(--bg-card);
+            border-left-color: var(--primary-color);
+            box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Estrutura do dashboard) -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo">
+                    <!-- Substitua pelo seu caminho real da logo -->
+                    <img src="../svg/Logo RotaFácil.png" alt="Logo RotaFácil"> 
+                </div>
+                <h1 class="header-title">Planejador de Viagens</h1>
+            </div>
+            <div class="top-icons">
+                <a href="../html/login.html" title="Perfil" class="icon-link"><span class="icon">👤</span></a>
+                <a href="../html/configuracao.html" title="Configurações" class="icon-link"><span class="icon">⚙️</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="../html/dashboard.html" class="nav-button">Viagens Realizadas</a>
+                <a href="../html/organizarViagem.html" class="nav-button">Organizar Viagem</a>
+                <a href="../html/proximasViagens.html" class="nav-button">Próximas Viagens</a>
+                <a href="../html/anotacoes.html" class="nav-button">Anotações</a>
+                <a href="../html/checklist.html" class="nav-button">Checklist</a>
+                <a href="../html/pesquisarDestino.html" class="nav-button active">Pesquisar Destino</a>
+                <a href="../html/ClimasAlertas.html" class="nav-button">Clima e Alertas</a>
+                <a href="../html/configuracao.html" class="nav-button">Configurações</a>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <section id="proximas-viagens-content" class="content-section active">
+                <h2 class="section-title">Lista de Países que Desejo Visitar</h2>
+                <div class="section-content">
+                    
+                    <div class="item-input-group" style="margin-bottom: 30px;">
+                        <input type="text" id="countryInput" placeholder="Adicionar país (Ex: Japão)" />
+                        <button id="addCountryButton" class="btn-add-item">Adicionar País</button>
+                    </div>
+
+                    <div id="countryList" class="country-list-container">
+                        <!-- Países serão listados aqui -->
+                        <p id="placeholder" style="color: var(--text-light);">Adicione seu primeiro país na lista de desejos!</p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer"></footer>
+
+    <!-- Scripts -->
+    <script src="../js/theme.js"></script>
+    <script src="../js/proximasViagens.js"></script>
+</body>
+</html>

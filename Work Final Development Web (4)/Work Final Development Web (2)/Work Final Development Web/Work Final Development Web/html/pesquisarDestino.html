@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisar Destino - Planejador de Viagens</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <style>
+        /* Estilo específico para o container do mapa */
+        #map {
+            height: 600px; /* Define uma altura para o mapa aparecer */
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* Estilos do Modo Escuro para o conteúdo */
+        body.dark-mode .section-content {
+            padding: 1rem; /* Ajusta padding se o mapa estiver no content-section */
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Estrutura do dashboard) -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo">
+                    <img src="../svg/Logo RotaFácil.png" alt="Logo RotaFácil"> 
+                </div>
+                <h1 class="header-title">Planejador de Viagens</h1>
+            </div>
+            <div class="top-icons">
+                <a href="../html/login.html" title="Perfil" class="icon-link"><span class="icon">👤</span></a>
+                <a href="../html/configuracao.html" title="Configurações" class="icon-link"><span class="icon">⚙️</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="../html/dashboard.html" class="nav-button">Viagens Realizadas</a>
+                <a href="../html/organizarViagem.html" class="nav-button">Organizar Viagem</a>
+                <a href="../html/proximasViagens.html" class="nav-button">Próximas Viagens</a>
+                <a href="../html/anotacoes.html" class="nav-button">Anotações</a>
+                <a href="../html/checklist.html" class="nav-button">Checklist</a>
+                <a href="../html/pesquisarDestino.html" class="nav-button active">Pesquisar Destino</a>
+                <a href="../html/ClimasAlertas.html" class="nav-button">Clima e Alertas</a>
+                <a href="../html/configuracao.html" class="nav-button">Configurações</a>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <section id="pesquisar-destino" class="content-section active">
+                <h2 class="section-title">Pesquisar Destino no Mapa</h2>
+                <div class="section-content" style="padding: 0;">
+                    <!-- O Mapa será injetado aqui -->
+                    <div id="map"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer"></footer>
+
+    <!-- Scripts -->
+    <script src="../js/theme.js"></script>
+    <script>
+        // Função do Google Maps
+        function initMap() {
+            // Ponto central padrão: Exemplo: Nova York
+            const defaultLocation = { lat: 40.7128, lng: -74.0060 };
+            
+            // Cria o mapa no elemento 'map'
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 10,
+                center: defaultLocation,
+            });
+
+            // Opcional: Adiciona um marcador no centro
+            new google.maps.Marker({
+                position: defaultLocation,
+                map: map,
+                title: "Destino Padrão",
+            });
+        }
+    </script>
+    
+    <!-- Link para a API do Google Maps (SUBSTITUA SUA CHAVE AQUI!) -->
+    <!-- A chave foi deixada vazia para evitar o erro InvalidKeyMapError no ambiente de teste. -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap"></script>
+</body>
+</html>

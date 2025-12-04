@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Planejador de Viagens</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <script src="../js/login.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Lado Esquerdo - Imagem e Slogan -->
+        <div class="left-section">
+            <div class="content-center">
+                <img src="../svg/Logo RotaFácil.png" alt="Planejador de Viagens" class="hero-image">
+                <h1 class="slogan">Planeje suas viagens com tranquilidade e organização</h1>
+            </div>
+        </div>
+
+        <!-- Lado Direito - Formulário de Login -->
+        <div class="right-section">
+            <div class="form-container">
+                <h2 class="form-title">Bem-vindo de volta!</h2>
+                <p class="form-subtitle">Entre com suas credenciais</p>
+
+                <form id="loginForm" class="auth-form" action="../html/dashboard.html" method="post">
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <!-- INÍCIO DA ALTERAÇÃO -->
+                        <div class="password-wrapper">
+                            <input type="password" id="senha" name="password" placeholder="Digite a senha" required>
+                            <span class="toggle-password" id="togglePassword"></span>
+                        </div>
+                        <!-- FIM DA ALTERAÇÃO -->
+                    </div>
+
+                    <button type="submit" class="btn-primary">Entrar</a></button>
+
+                    <p class="form-link">
+                        Não tem uma conta?
+                        <a href="../html/cadastro.html" class="link-text">Realizar cadastro!</a>
+                    </p>
+                </form>
+
+                <div id="message" class="message"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- É crucial adicionar a tag <script src="theme.js"></script> aqui, se ela estiver faltando. -->
+    <script src="../js/theme.js"></script>
+</body>
+
+</html>

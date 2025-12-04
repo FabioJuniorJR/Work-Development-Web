@@ -1,0 +1,392 @@
+/* --- 0. Reset e Variáveis Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #81c4e8; /* Azul claro de destaque */
+    --secondary-color: #7dd8c0; /* Verde/Ciano de destaque */
+    --bg-light: #e3f2fd; /* Fundo claro principal */
+    --bg-content: #fafafa; /* Fundo das áreas de conteúdo */
+    --text-dark: #2c3e50; /* Texto principal escuro */
+    --text-light: #555; /* Texto auxiliar */
+    --bg-white: #ffffff; /* Fundo de cards/sidebar */
+    --border-color: #ddd; /* Cor de bordas e divisões */
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--bg-light) 0%, #f1f8f4 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 1. Header e Ícones (topo) --- */
+.header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo img {
+  width: 80px;
+  height: 70px;
+  border-radius: 100%;
+}
+
+.header-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.top-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.icon-link {
+    color: white;
+    text-decoration: none;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.icon-link:hover {
+    opacity: 1; 
+}
+
+.icon {
+    font-size: 26px; 
+    line-height: 1;
+    display: block;
+}
+
+/* --- 2. Layout Principal e Sidebar --- */
+.main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: var(--bg-white);
+  padding: 2rem 1rem;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nav-button {
+  padding: 1rem 1.5rem;
+  background-color: #f5f5f5;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  text-decoration: none; 
+  display: block; 
+}
+
+.nav-button:hover {
+  background-color: #e3f2fd;
+  border-color: var(--primary-color);
+  transform: translateX(5px);
+}
+
+.nav-button.active {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* --- 3. Content Area --- */
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: var(--bg-content);
+}
+
+.section-title {
+  color: var(--text-dark);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--primary-color);
+}
+
+.section-content {
+  background-color: var(--bg-white);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  min-height: 400px;
+}
+
+/* --- 4. Estilos do Formulário ORGANIZAR VIAGEM --- */
+.organizer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px; /* Limita a largura do formulário para melhor leitura */
+    margin: 0;
+}
+.organizer-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+.organizer-form label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+.organizer-form input[type="text"],
+.organizer-form input[type="date"],
+.organizer-form textarea { /* NOVO: Inclui textarea */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    /* Estilo para compatibilidade com o modo escuro */
+    background-color: var(--bg-white); 
+    color: var(--text-dark);
+    resize: vertical; /* Permite redimensionar apenas na vertical */
+    min-height: 100px; /* Altura mínima para notas */
+}
+.organizer-form input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+.form-group-dates {
+    display: flex;
+    gap: 20px;
+}
+.form-group-dates .form-group {
+    flex: 1;
+}
+
+/* ITENS DA BAGAGEM */
+.item-input-group {
+    display: flex;
+    gap: 10px;
+}
+.item-input-group input {
+    flex: 1;
+}
+.btn-add-item {
+    padding: 10px 15px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.btn-add-item:hover {
+    background-color: #61b399;
+}
+.bagagem-list {
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 40px;
+}
+.bagagem-item {
+    display: flex;
+    align-items: center;
+    background-color: #e3f2fd;
+    color: var(--text-dark);
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.remove-item {
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #e57373;
+}
+
+/* PAÍS E CONFIRMAÇÃO */
+.country-details {
+    margin-top: 10px;
+    padding: 15px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: #f0f8ff;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+}
+.btn-submit {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* BADGE DE PAÍS CONFIRMADO */
+.confirmed-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--secondary-color); 
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 1rem;
+    margin-top: 10px;
+}
+.remove-country {
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    opacity: 0.8;
+}
+
+/* --- 5. Footer --- */
+.footer {
+  background-color: var(--bg-white);
+  padding: 1.5rem;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  min-height: 60px;
+}
+
+/* --- 6. MODO ESCURO --- */
+
+body.dark-mode {
+    /* Redefinição de variáveis */
+    --bg-main: #121212;
+    --bg-content: #1e1e1e;
+    --bg-card: #2c2c2c;
+    --text-dark: #e0e0e0;
+    --text-light: #aaaaaa;
+    --border-color: #333333;
+    --primary-color: #4fa572; /* Novo verde para destaque */
+    --secondary-color: #2e7d32; 
+    --bg-white: #1a1a1a;
+}
+
+body.dark-mode {
+    background: var(--bg-main);
+    color: var(--text-dark);
+}
+
+body.dark-mode .header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+body.dark-mode .sidebar {
+    background-color: var(--bg-card);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+}
+body.dark-mode .nav-button {
+    background-color: #3a3a3a;
+    color: var(--text-light);
+}
+body.dark-mode .nav-button:hover {
+    background-color: #4a4a4a;
+}
+body.dark-mode .nav-button.active {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--bg-white);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .content-area {
+    background-color: var(--bg-content);
+}
+body.dark-mode .section-title {
+    color: var(--text-dark);
+    border-bottom: 3px solid var(--primary-color);
+}
+body.dark-mode .section-content {
+    background-color: var(--bg-card);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Modo Escuro - Formulário */
+body.dark-mode .organizer-form input[type="text"],
+body.dark-mode .organizer-form input[type="date"],
+body.dark-mode .organizer-form textarea { /* NOVO: Estilo Dark Mode para textarea */
+    background-color: #3a3a3a;
+    border-color: #4a4a4a;
+    color: var(--text-dark);
+}
+body.dark-mode .organizer-form input:disabled {
+    background-color: #333;
+}
+body.dark-mode .bagagem-list {
+    border-color: var(--border-color);
+}
+body.dark-mode .bagagem-item {
+    background-color: #4a4a4a;
+    color: var(--text-dark);
+}
+body.dark-mode .country-details {
+    background-color: #252525;
+    border-color: var(--primary-color);
+}
+body.dark-mode .btn-add-item {
+    background-color: #2e7d32;
+}
+
+body.dark-mode .data-table thead th {
+    background-color: #3a3a3a;
+    color: var(--text-dark);
+    border-bottom: 2px solid #555;
+}
+body.dark-mode .data-table tbody td {
+    border-bottom: 1px solid #333;
+}
+body.dark-mode .data-table tbody tr:nth-child(even) {
+    background-color: #333;
+}
+body.dark-mode .data-table tbody tr.main-row:hover {
+    background-color: #444;
+}
+body.dark-mode .details-row {
+    background-color: #252525;
+}
+body.dark-mode .footer {
+    background-color: var(--bg-card);
+}
+
